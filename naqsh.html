@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NAQSH – نقوش مغربية | فن النقش على الخشب المغربي</title>
+    <link rel="icon" type="image/png" href="naqsh-assets/site-icon.png">
+    <link rel="apple-touch-icon" href="naqsh-assets/site-icon.png">
+    
+    <!-- استيراد الخطوط العربية الأصيلة: Amiri للعناوين و Tajawal للنصوص -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- تحميل Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cedar: {
+                            950: '#1D120C',
+                            900: '#2C1B12',
+                            800: '#42291B',
+                            700: '#5C3A26',
+                            600: '#7A4E33',
+                            500: '#9A6543',
+                            200: '#E5D3C0',
+                            100: '#F4EBE1',
+                            50:  '#FAF6F0',
+                        },
+                        brass: {
+                            600: '#A67C37',
+                            500: '#C59B48',
+                            400: '#D9B66B',
+                            200: '#EFE0B9',
+                        },
+                        fez: {
+                            800: '#133E4B',
+                            700: '#1B5668',
+                            600: '#257087',
+                        },
+                        emeraldMoroccan: {
+                            800: '#144536',
+                            700: '#1E614C',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Amiri', 'serif'],
+                        sans: ['Tajawal', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* تنسيقات مخصصة مستوحاة من ملمس خشب الأرز والزخارف المغربية */
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #FAF6F0;
+            color: #2C1B12;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .font-amiri {
+            font-family: 'Amiri', serif;
+        }
+
+        /* خلفية خشب الأرز الفاخر للقسم الافتتاحي */
+        .cedar-hero-bg {
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(197, 155, 72, 0.16) 0%, transparent 50%),
+                radial-gradient(circle at 85% 75%, rgba(27, 86, 104, 0.22) 0%, transparent 55%),
+                linear-gradient(135deg, #1D120C 0%, #2C1B12 45%, #3D2518 100%);
+        }
+
+        /* شريط زخرفي مغربي متكرر */
+        .moroccan-divider {
+            height: 24px;
+            background-image: url("data:image/svg+xml,%3Csvg width='48' height='24' viewBox='0 0 48 24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M24 2L30 12L24 22L18 12Z' fill='none' stroke='%23C59B48' stroke-width='1.2'/%3E%3Ccircle cx='24' cy='12' r='2.5' fill='%23C59B48'/%3E%3Cpath d='M0 12H16M32 12H48' stroke='%23C59B48' stroke-width='0.8' stroke-opacity='0.6'/%3E%3C/svg%3E");
+            background-repeat: repeat-x;
+            background-position: center;
+        }
+
+        /* تأثيرات البطاقات */
+        .wood-card {
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+        }
+        .wood-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 35px -12px rgba(44, 27, 18, 0.18);
+        }
+
+        /* حركة ناعمة للزخرفة الهندسية */
+        @keyframes slowRotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .animate-slow-spin {
+            animation: slowRotate 90s linear infinite;
+            transform-origin: center;
+        }
+
+        /* شريط تمرير أنيق */
+        ::-webkit-scrollbar {
+            width: 9px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F4EBE1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #7A4E33;
+            border-radius: 6px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #5C3A26;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-brass-500 selection:text-white">
+
+    <!-- ==================== 1. شريط التنقل العلوي (Header / Navigation) ==================== -->
+    <header class="sticky top-0 z-40 bg-cedar-950/95 backdrop-blur-md border-b border-brass-500/30 text-cedar-50 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- الشعار -->
+                <a href="#accueil" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-brass-500 to-cedar-700 p-0.5 shadow-md group-hover:scale-105 transition-transform">
+                        <div class="w-full h-full bg-cedar-950 rounded-[10px] flex items-center justify-center">
+                            <!-- أيقونة نجمة ثمانية مغربية SVG -->
+                            <svg class="w-7 h-7 text-brass-400" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2">
+                                <rect x="16" y="16" width="32" height="32" />
+                                <rect x="16" y="16" width="32" height="32" transform="rotate(45 32 32)" />
+                                <circle cx="32" cy="32" r="6" fill="currentColor" fill-opacity="0.25" />
+                            </svg>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="block text-xl sm:text-2xl font-bold tracking-wide text-brass-400 font-amiri leading-none">
+                            NAQSH – نقوش مغربية
+                        </span>
+                        <span class="text-[11px] text-cedar-200/80 tracking-wider">
+                            فنّ النقش على الخشب في التراث المغربي
+                        </span>
+                    </div>
+                </a>
+
+                <!-- روابط التنقل للشاشات المتوسطة والكبيرة -->
+                <nav class="hidden md:flex items-center gap-1 lg:gap-2">
+                    <a href="#accueil" class="nav-link px-4 py-2 rounded-lg text-sm lg:text-base font-medium text-cedar-100 hover:text-brass-400 hover:bg-cedar-900/70 transition">
+                        الصفحة الرئيسية <span class="text-xs text-brass-400/80 block lg:inline">(Accueil)</span>
+                    </a>
+                    <a href="#histoire" class="nav-link px-4 py-2 rounded-lg text-sm lg:text-base font-medium text-cedar-100 hover:text-brass-400 hover:bg-cedar-900/70 transition">
+                        التاريخ <span class="text-xs text-brass-400/80 block lg:inline">(Histoire)</span>
+                    </a>
+                    <a href="#motifs" class="nav-link px-4 py-2 rounded-lg text-sm lg:text-base font-medium text-cedar-100 hover:text-brass-400 hover:bg-cedar-900/70 transition">
+                        أنواع النقش <span class="text-xs text-brass-400/80 block lg:inline">(Motifs & Techniques)</span>
+                    </a>
+                    <a href="#patrimoine" class="nav-link px-4 py-2 rounded-lg text-sm lg:text-base font-medium text-cedar-100 hover:text-brass-400 hover:bg-cedar-900/70 transition">
+                        المعالم التاريخية <span class="text-xs text-brass-400/80 block lg:inline">(Patrimoine)</span>
+                    </a>
+                </nav>
+
+                <!-- زر القائمة للجوال -->
+                <button id="mobile-menu-btn" aria-label="فتح القائمة" class="md:hidden p-2.5 rounded-xl border border-brass-500/40 text-brass-400 hover:bg-cedar-900 transition">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- القائمة المنسدلة للجوال -->
+        <div id="mobile-menu" class="hidden md:hidden bg-cedar-900 border-t border-brass-500/20 px-4 pt-3 pb-5 space-y-2">
+            <a href="#accueil" class="mobile-link block px-4 py-3 rounded-xl text-cedar-50 hover:bg-cedar-800 font-medium">
+                الصفحة الرئيسية – Accueil
+            </a>
+            <a href="#histoire" class="mobile-link block px-4 py-3 rounded-xl text-cedar-50 hover:bg-cedar-800 font-medium">
+                التاريخ – Histoire
+            </a>
+            <a href="#motifs" class="mobile-link block px-4 py-3 rounded-xl text-cedar-50 hover:bg-cedar-800 font-medium">
+                أنواع النقش – Motifs & Techniques
+            </a>
+            <a href="#patrimoine" class="mobile-link block px-4 py-3 rounded-xl text-cedar-50 hover:bg-cedar-800 font-medium">
+                المعالم التاريخية – Patrimoine
+            </a>
+        </div>
+    </header>
+
+    <!-- ==================== 2. القسم الأول: الصفحة الرئيسية (Accueil) ==================== -->
+    <section id="accueil" class="relative cedar-hero-bg text-cedar-50 pt-14 pb-20 lg:pt-24 lg:pb-28 overflow-hidden">
+        <!-- خلفية زخرفية هندسية مغربية SVG -->
+        <div class="absolute inset-0 pointer-events-none opacity-15 flex items-center justify-center">
+            <svg class="w-[680px] h-[680px] sm:w-[880px] sm:h-[880px] text-brass-400 animate-slow-spin" viewBox="0 0 400 400" fill="none" stroke="currentColor" stroke-width="0.9">
+                <g transform="translate(200,200)">
+                    <rect x="-130" y="-130" width="260" height="260" />
+                    <rect x="-130" y="-130" width="260" height="260" transform="rotate(45)" />
+                    <rect x="-92" y="-92" width="184" height="184" transform="rotate(22.5)" />
+                    <rect x="-92" y="-92" width="184" height="184" transform="rotate(67.5)" />
+                    <circle cx="0" cy="0" r="155" stroke-dasharray="4 4" />
+                    <circle cx="0" cy="0" r="110" />
+                    <circle cx="0" cy="0" r="55" />
+                    <polygon points="0,-150 38,-38 150,0 38,38 0,150 -38,38 -150,0 -38,-38" />
+                    <polygon points="0,-150 38,-38 150,0 38,38 0,150 -38,38 -150,0 -38,-38" transform="rotate(45)" />
+                </g>
+            </svg>
+        </div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <!-- النص الافتتاحي والأزرار -->
+                <div class="lg:col-span-7 text-center lg:text-right space-y-6">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cedar-800/80 border border-brass-500/40 text-brass-400 text-xs sm:text-sm font-medium">
+                        <span>الصفحة الرئيسية – Accueil</span>
+                        <span class="w-1.5 h-1.5 rounded-full bg-brass-400"></span>
+                        <span>تراث خشب الأرز المغربي</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-5xl lg:text-[3.35rem] font-bold text-white leading-tight sm:leading-[1.25] font-amiri">
+                        نقوش مغربية
+                        <span class="block text-brass-400 mt-1">حكاية فنّ نُقشت تفاصيله في الخشب.</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg lg:text-xl text-cedar-100/90 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        يمثل النقش على الخشب أحد مظاهر الإبداع في التراث الفني المغربي، حيث تتحول قطع الخشب إلى لوحات فنية تحمل أشكالاً هندسية ونباتية وكتابية، وتعكس مهارة الصناع التقليديين وثراء الزخرفة المغربية.
+                    </p>
+                    <p class="text-sm sm:text-base text-brass-200/90 font-medium">
+                        اكتشف معنا تاريخ هذا الفن، وتعرّف على أنواعه وتقنياته، وشاهد نماذجه في المعالم التاريخية المغربية.
+                    </p>
+
+                    <!-- الأزرار التفاعلية الثلاثة -->
+                    <div class="pt-3 flex flex-col sm:flex-row flex-wrap items-center justify-center lg:justify-start gap-3.5">
+                        <a href="#histoire" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-gradient-to-l from-brass-500 to-brass-600 text-cedar-950 font-bold text-base shadow-lg shadow-brass-500/20 hover:brightness-110 transition flex items-center justify-center gap-2">
+                            <span>اكتشف تاريخ النقش</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
+                        </a>
+                        <a href="#motifs" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-cedar-800/90 hover:bg-cedar-700 border border-brass-500/50 text-cedar-50 font-semibold text-base transition flex items-center justify-center gap-2">
+                            <span>استكشف أنواع الزخارف</span>
+                        </a>
+                        <a href="#patrimoine" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-fez-800/90 hover:bg-fez-700 border border-fez-600/60 text-white font-semibold text-base transition flex items-center justify-center gap-2">
+                            <span>اكتشف المعالم التاريخية</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- لقطة واسعة لسقف خشبي مغربي مزخرف -->
+                <div class="lg:col-span-5">
+                    <figure class="relative max-w-md mx-auto rounded-3xl overflow-hidden border-2 border-brass-500/40 shadow-2xl bg-cedar-900">
+                        <img src="naqsh-assets/bahia.jpg" alt="لقطة واسعة لقصر الباهية في مراكش وسقفه الخشبي المغربي المزخرف" class="w-full aspect-[4/3] object-cover" fetchpriority="high">
+                        <figcaption class="px-5 py-3 bg-cedar-950/95 text-sm text-brass-200 leading-relaxed">
+                            تُظهر اللقطة الواسعة السقف الخشبي المزخرف ضمن فضاء مغربي أصيل.
+                        </figcaption>
+                    </figure>
+                </div>
+            </div>
+
+            <!-- الأقسام المختصرة الثلاثة أسفل الواجهة الرئيسية -->
+            <div class="mt-16 pt-10 border-t border-brass-500/25 grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- بطاقة 1: فن وتاريخ -->
+                <a href="#histoire" class="wood-card group rounded-2xl bg-cedar-900/85 hover:bg-cedar-800/95 border border-brass-500/30 overflow-hidden flex flex-col">
+                    <img src="naqsh-assets/minbar.jpg" alt="منبر الكتبية الخشبي المزخرف" class="w-full h-36 object-cover" loading="lazy" decoding="async">
+                    <div class="p-5">
+                        <h3 class="text-xl font-bold text-brass-400 font-amiri group-hover:text-brass-200 transition">فن وتاريخ</h3>
+                        <p class="text-sm text-cedar-100/85 mt-1.5 leading-relaxed">
+                            رحلة عبر تاريخ النقش على الخشب وتطوره في المغرب.
+                        </p>
+                        <p class="text-xs text-brass-200 mt-3 leading-relaxed">منبر الكتبية شاهد تاريخي بارز على دقة النقش الخشبي.</p>
+                    </div>
+                </a>
+
+                <!-- بطاقة 2: أنواع الزخارف -->
+                <a href="#motifs" class="wood-card group rounded-2xl bg-cedar-900/85 hover:bg-cedar-800/95 border border-brass-500/30 overflow-hidden flex flex-col">
+                    <img src="naqsh-assets/geometric.png" alt="نجمة هندسية محفورة في الخشب" class="w-full h-36 object-cover" loading="lazy" decoding="async">
+                    <div class="p-5">
+                        <h3 class="text-xl font-bold text-brass-400 font-amiri group-hover:text-brass-200 transition">أنواع الزخارف</h3>
+                        <p class="text-sm text-cedar-100/85 mt-1.5 leading-relaxed">
+                            اكتشف الأشكال الهندسية والنباتية والكتابية وتقنيات الحفر.
+                        </p>
+                        <p class="text-xs text-brass-200 mt-3 leading-relaxed">يوضح النقش النجمي الهندسي أحد أشهر أنماط الزخرفة المغربية.</p>
+                    </div>
+                </a>
+
+                <!-- بطاقة 3: اكتشف التراث -->
+                <a href="#patrimoine" class="wood-card group rounded-2xl bg-cedar-900/85 hover:bg-cedar-800/95 border border-brass-500/30 overflow-hidden flex flex-col">
+                    <img src="naqsh-assets/nejjarine.jpg" alt="الفناء الداخلي لفندق النجارين بفاس مع الشرفات الخشبية" class="w-full h-36 object-cover" loading="lazy" decoding="async">
+                    <div class="p-5">
+                        <h3 class="text-xl font-bold text-brass-400 font-amiri group-hover:text-brass-200 transition">اكتشف التراث</h3>
+                        <p class="text-sm text-cedar-100/85 mt-1.5 leading-relaxed">
+                            تعرّف على المعالم المغربية التي تحتضن نماذج من الزخرفة الخشبية.
+                        </p>
+                        <p class="text-xs text-brass-200 mt-3 leading-relaxed">تُبرز الصورة فناء فندق النجارين وشرفاته الخشبية التاريخية.</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <div class="moroccan-divider bg-cedar-100"></div>
+
+    <!-- ==================== 3. القسم الثاني: قسم التاريخ (Histoire de la sculpture sur bois) ==================== -->
+    <section id="histoire" class="py-16 lg:py-24 bg-cedar-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- رأس القسم -->
+            <div class="max-w-3xl mx-auto text-center space-y-4">
+                <span class="inline-block px-4 py-1 rounded-full bg-cedar-200/70 text-cedar-800 text-xs sm:text-sm font-bold">
+                    قسم التاريخ – Histoire de la sculpture sur bois
+                </span>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-cedar-900 font-amiri leading-snug">
+                    رحلة عبر الزمن: تاريخ النقش على الخشب المغربي.
+                </h2>
+                <p class="text-base sm:text-lg text-cedar-700 leading-relaxed">
+                    ارتبط استعمال الخشب في المغرب منذ قرون بالعمارة التقليدية والصناعات الحرفية. ولم يقتصر دوره على الجانب الوظيفي، بل أصبح مادة فنية تُزيّن بها الأبواب والأسقف والمنابر والنوافذ والعناصر المعمارية المختلفة.
+                </p>
+                <p class="text-base sm:text-lg text-cedar-700 leading-relaxed">
+                    ومع تطور العمارة المغربية، تطورت تقنيات الزخرفة والحفر، وأصبحت النقوش الخشبية جزءاً من الهوية الجمالية للعديد من المباني التاريخية.
+                </p>
+            </div>
+
+            <!-- الخط الزمني التفاعلي (Timeline) -->
+            <div class="mt-14">
+                <div class="text-center mb-6">
+                    <span class="text-sm font-semibold text-brass-600 bg-brass-200/50 px-4 py-1.5 rounded-full">
+                        اضغط على أي محطة في الخط الزمني لاستعراض خصائصها المعمارية والزخرفية
+                    </span>
+                </div>
+
+                <!-- أزرار المحطات الخمس -->
+                <div id="timeline-tabs" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 mb-8">
+                    <!-- يتم توليد الأزرار وتفعيلها عبر JS -->
+                </div>
+
+                <!-- لوحة عرض تفاصيل المحطة المختارة -->
+                <div id="timeline-detail-card" class="rounded-3xl bg-white border-2 border-cedar-200 shadow-xl overflow-hidden transition-all duration-300">
+                    <!-- المحتوى يتحدث ديناميكياً عند النقر -->
+                </div>
+            </div>
+
+            <!-- ملاحظة تحريرية في أسفل قسم التاريخ -->
+            <div class="mt-10 max-w-4xl mx-auto rounded-2xl bg-cedar-100/90 border border-cedar-200 p-5 flex items-start gap-3.5 text-cedar-800">
+                <svg class="w-6 h-6 text-brass-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                <p class="text-sm sm:text-base leading-relaxed">
+                    <strong class="font-bold text-cedar-900">ملاحظة تحريرية:</strong>
+                    تعرض هذه المحطات قراءة عامة لتطور فن النقش على الخشب عبر الحقب التاريخية في المغرب، وربطها بأبرز التحولات المعمارية والحرفية دون أن تمثل تأريخاً مطلقاً لبداية ظهور الحرفة.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <div class="moroccan-divider bg-cedar-100"></div>
+
+    <!-- ==================== 4. القسم الثالث: قسم أنواع النقش (Types de motifs et techniques) ==================== -->
+    <section id="motifs" class="py-16 lg:py-24 bg-cedar-100/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center space-y-4">
+                <span class="inline-block px-4 py-1 rounded-full bg-fez-800 text-white text-xs sm:text-sm font-bold">
+                    أنواع النقش وتقنياته – Types de motifs et techniques
+                </span>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-cedar-900 font-amiri">
+                    الأنماط الزخرفية في الخشب المغربي
+                </h2>
+                <p class="text-base sm:text-lg text-cedar-700 leading-relaxed">
+                    تتكامل في القطعة الخشبية المغربية ثلاثة عوالم زخرفية متناغمة تُنفّذ بتقنيات حفر دقيقة توارثها المعلمون الحرفيون جيلاً بعد جيل.
+                </p>
+            </div>
+
+            <!-- شبكة البطاقات الثلاث للزخارف -->
+            <div class="mt-14 grid grid-cols-1 lg:grid-cols-3 gap-8">
+                
+                <!-- البطاقة 1: الزخارف الهندسية -->
+                <article class="wood-card rounded-3xl bg-white border border-cedar-200 overflow-hidden flex flex-col justify-between shadow-md">
+                    <div>
+                        <figure class="relative overflow-hidden">
+                            <img src="naqsh-assets/geometric.png" alt="زخرفة هندسية نجمية محفورة على لوح خشبي مغربي" class="w-full h-56 object-cover" loading="lazy" decoding="async">
+                            <span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-cedar-950/80 border border-brass-500/40 text-brass-400 text-xs font-semibold">
+                                Motifs géométriques
+                            </span>
+                            <figcaption class="px-4 py-2 bg-cedar-50 text-xs text-cedar-700 leading-relaxed">تظهر النجوم والمضلعات المحفورة بوضوح.</figcaption>
+                        </figure>
+
+                        <div class="p-6 sm:p-7 space-y-4">
+                            <h3 class="text-2xl font-bold text-cedar-900 font-amiri">
+                                الزخارف الهندسية – <span class="text-lg text-brass-600 font-sans font-semibold">Motifs géométriques</span>
+                            </h3>
+                            <p class="text-cedar-700 text-sm sm:text-base leading-relaxed">
+                                تعتمد الزخارف الهندسية على الأشكال المنتظمة مثل النجوم والمضلعات والخطوط المتقاطعة، حيث تتداخل هذه العناصر لتكوين أنماط متناسقة ومتكررة. تُستخدم هذه الزخارف في الأبواب والأسقف واللوحات الخشبية والعناصر المعمارية.
+                            </p>
+                            <div class="pt-2">
+                                <h4 class="text-sm font-bold text-cedar-900 mb-2">أبرز الأشكال:</h4>
+                                <ul class="grid grid-cols-2 gap-2 text-xs sm:text-sm text-cedar-700">
+                                    <li class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-brass-500"></span>النجوم متعددة الأضلاع</li>
+                                    <li class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-brass-500"></span>الأشكال المتداخلة</li>
+                                    <li class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-brass-500"></span>المربعات والمعينات</li>
+                                    <li class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-brass-500"></span>الخطوط المتكررة</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="px-6 pb-6 pt-2">
+                        <button onclick="openMotifModal('geometrique')" class="w-full py-3 px-5 rounded-xl bg-cedar-900 hover:bg-cedar-800 text-brass-400 font-bold text-sm sm:text-base transition flex items-center justify-center gap-2 shadow">
+                            <span>اكتشف المزيد</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- البطاقة 2: الزخارف النباتية -->
+                <article class="wood-card rounded-3xl bg-white border border-cedar-200 overflow-hidden flex flex-col justify-between shadow-md">
+                    <div>
+                        <figure class="relative overflow-hidden">
+                            <img src="naqsh-assets/vegetal.png" alt="زخرفة نباتية متناظرة محفورة في الخشب بأوراق وأغصان متشابكة" class="w-full h-56 object-cover" loading="lazy" decoding="async">
+                            <span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-cedar-950/80 border border-brass-500/40 text-brass-400 text-xs font-semibold">
+                                Motifs végétaux
+                            </span>
+                            <figcaption class="px-4 py-2 bg-cedar-50 text-xs text-cedar-700 leading-relaxed">تبرز الأوراق والأغصان المتشابكة معنى التوريق النباتي.</figcaption>
+                        </figure>
+
+                        <div class="p-6 sm:p-7 space-y-4">
+                            <h3 class="text-2xl font-bold text-cedar-900 font-amiri">
+                                الزخارف النباتية – <span class="text-lg text-brass-600 font-sans font-semibold">Motifs végétaux</span>
+                            </h3>
+                            <p class="text-cedar-700 text-sm sm:text-base leading-relaxed">
+                                تعتمد الزخارف النباتية (التوريق / Arabesque) على استلهام الأغصان والأوراق والورود في تكوينات متوازنة ومنسابة تمنح القطع الخشبية حيوية ورقة، وغالباً ما تتكامل مع الإطارات الهندسية.
+                            </p>
+                            <div class="pt-2">
+                                <h4 class="text-sm font-bold text-cedar-900 mb-2">أبرز الأشكال:</h4>
+                                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm text-cedar-700">
+                                    <li class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emeraldMoroccan-700"></span>التوريق النباتي المتشابك</li>
+                                    <li class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emeraldMoroccan-700"></span>الأغصان الملتفة</li>
+                                    <li class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emeraldMoroccan-700"></span>الأوراق والزهور المزخرفة</li>
+                                    <li class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emeraldMoroccan-700"></span>الحشوات النباتية المتناظرة</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="px-6 pb-6 pt-2">
+                        <button onclick="openMotifModal('vegetal')" class="w-full py-3 px-5 rounded-xl bg-cedar-900 hover:bg-cedar-800 text-brass-400 font-bold text-sm sm:text-base transition flex items-center justify-center gap-2 shadow">
+                            <span>اكتشف المزيد</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- البطاقة 3: الزخارف الكتابية -->
+                <article class="wood-card rounded-3xl bg-white border border-cedar-200 overflow-hidden flex flex-col justify-between shadow-md">
+                    <div>
+                        <figure class="relative overflow-hidden">
+                            <img src="naqsh-assets/calligraphy.png" alt="لوحة خشبية مغربية محفورة بالخط العربي ومحاطة بزخارف نباتية" class="w-full h-56 object-cover" loading="lazy" decoding="async">
+                            <span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-cedar-950/80 border border-brass-500/40 text-brass-400 text-xs font-semibold">
+                                Motifs épigraphiques
+                            </span>
+                            <figcaption class="px-4 py-2 bg-cedar-50 text-xs text-cedar-700 leading-relaxed">تجمع اللوحة بين خط عربي محفور وإطار خشبي مزخرف.</figcaption>
+                        </figure>
+
+                        <div class="p-6 sm:p-7 space-y-4">
+                            <h3 class="text-2xl font-bold text-cedar-900 font-amiri">
+                                الزخارف الكتابية – <span class="text-lg text-brass-600 font-sans font-semibold">Motifs épigraphiques</span>
+                            </h3>
+                            <p class="text-cedar-700 text-sm sm:text-base leading-relaxed">
+                                توظف الزخارف الكتابية (Calligraphie) الخط العربي كعنصر جمالي ومعماري على الأفاريز واللوحات والأبواب، حيث تتناغم الحروف في إيقاع بصري رفيع يكمل البنية الزخرفية.
+                            </p>
+                            <div class="pt-2">
+                                <h4 class="text-sm font-bold text-cedar-900 mb-2">أبرز الأشكال:</h4>
+                                <ul class="grid grid-cols-1 gap-2 text-xs sm:text-sm text-cedar-700">
+                                    <li class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-fez-700"></span>الأشرطة الكتابية على الأفاريز والعتبات</li>
+                                    <li class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-fez-700"></span>تداخل الحروف مع الخلفيات النباتية والهندسية</li>
+                                    <li class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-fez-700"></span>الخط الكوفي المورق والخط المغربي المبسوط</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="px-6 pb-6 pt-2">
+                        <button onclick="openMotifModal('epigraphique')" class="w-full py-3 px-5 rounded-xl bg-cedar-900 hover:bg-cedar-800 text-brass-400 font-bold text-sm sm:text-base transition flex items-center justify-center gap-2 shadow">
+                            <span>اكتشف المزيد</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                        </button>
+                    </div>
+                </article>
+
+            </div>
+
+            <!-- شريط تقنيات الحفر السريع (Techniques de sculpture sur bois) -->
+            <div class="mt-14 rounded-3xl bg-cedar-900 text-cedar-50 p-6 sm:p-8 lg:p-10 border border-brass-500/30 shadow-xl">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 border-b border-brass-500/20 pb-6">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-brass-400">Techniques de sculpture sur bois</span>
+                        <h3 class="text-2xl sm:text-3xl font-bold text-white font-amiri mt-1">تقنيات الحفر والعمل الخشبي لدى الصانع التقليدي</h3>
+                    </div>
+                    <button onclick="openMotifModal('techniques')" class="self-start lg:self-auto px-5 py-2.5 rounded-xl bg-brass-500 hover:bg-brass-400 text-cedar-950 font-bold text-sm transition">
+                        استعراض جميع التقنيات بالتفصيل
+                    </button>
+                </div>
+
+                <div class="mt-6 grid grid-cols-1 lg:grid-cols-5 gap-5">
+                    <figure class="lg:col-span-2 overflow-hidden rounded-2xl border border-brass-500/30 bg-cedar-800/70">
+                        <img src="naqsh-assets/wood-carving-techniques.jpg" alt="حرفي ينقش الزخارف النباتية على الخشب بأداة حفر يدوية" class="w-full h-56 object-cover" loading="lazy" decoding="async">
+                        <figcaption class="p-4 text-xs text-cedar-100/90 leading-relaxed">
+                            توضح الصورة مراحل الحفر اليدوي وتشكيل الزخارف على الخشب.
+                        </figcaption>
+                    </figure>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:col-span-3 gap-4">
+                    <div class="p-4 rounded-2xl bg-cedar-800/70 border border-brass-500/20">
+                        <h4 class="font-bold text-brass-400 text-lg font-amiri">الحفر البارز (Sculpture en relief)</h4>
+                        <p class="text-xs sm:text-sm text-cedar-100/85 mt-1.5 leading-relaxed">إبراز العناصر الهندسية أو النباتية فوق مستوى سطح الخشب لمنحها عمقاً وظلالاً متدرجة.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-cedar-800/70 border border-brass-500/20">
+                        <h4 class="font-bold text-brass-400 text-lg font-amiri">الحفر الغائر (Sculpture en creux)</h4>
+                        <p class="text-xs sm:text-sm text-cedar-100/85 mt-1.5 leading-relaxed">حفر الخطوط والزخارف داخل الكتلة الخشبية بدقة عالية لإبراز الأشرطة الكتابية والهندسية.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-cedar-800/70 border border-brass-500/20">
+                        <h4 class="font-bold text-brass-400 text-lg font-amiri">التخريم الخشبي (Bois ajouré / Moucharabieh)</h4>
+                        <p class="text-xs sm:text-sm text-cedar-100/85 mt-1.5 leading-relaxed">تفريغ الخشب في النوافذ والشرفات لتمرير الضوء والهواء مع الحفاظ على الخصوصية.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-cedar-800/70 border border-brass-500/20">
+                        <h4 class="font-bold text-brass-400 text-lg font-amiri">التطعيم والتزويق (Marqueterie & Zouak)</h4>
+                        <p class="text-xs sm:text-sm text-cedar-100/85 mt-1.5 leading-relaxed">دمج أنواع مختلفة من الخشب أو تلوين النقوش بزخارف «الزواقة» المغربية التقليدية.</p>
+                    </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="moroccan-divider bg-cedar-50"></div>
+
+    <!-- ==================== 5. القسم الرابع: قسم المعالم التاريخية والتراث (Patrimoine et monuments) ==================== -->
+    <section id="patrimoine" class="py-16 lg:py-24 bg-cedar-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center space-y-4">
+                <span class="inline-block px-4 py-1 rounded-full bg-emeraldMoroccan-800 text-white text-xs sm:text-sm font-bold">
+                    المعالم التاريخية والتراث – Patrimoine et monuments
+                </span>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-cedar-900 font-amiri">
+                    معالم مغربية تحتضن روائع النقش الخشبي
+                </h2>
+                <p class="text-base sm:text-lg text-cedar-700 leading-relaxed">
+                    تزخر المدن التاريخية المغربية بصروح معمارية خالدة تتجلى فيها براعة نقش خشب الأرز في الأبواب والأسقف والمنابر والأفاريز.
+                </p>
+            </div>
+
+            <!-- أزرار تصفية المعالم حسب المدينة -->
+            <div class="mt-10 flex flex-wrap items-center justify-center gap-2.5" id="monument-filters">
+                <button data-city="all" class="filter-btn active px-5 py-2.5 rounded-xl bg-cedar-900 text-brass-400 font-bold text-sm transition shadow">
+                    جميع المعالم (Tous)
+                </button>
+                <button data-city="فاس" class="filter-btn px-5 py-2.5 rounded-xl bg-white hover:bg-cedar-100 text-cedar-800 border border-cedar-200 font-semibold text-sm transition">
+                    فاس (Fès)
+                </button>
+                <button data-city="مراكش" class="filter-btn px-5 py-2.5 rounded-xl bg-white hover:bg-cedar-100 text-cedar-800 border border-cedar-200 font-semibold text-sm transition">
+                    مراكش (Marrakech)
+                </button>
+            </div>
+
+            <!-- شبكة بطاقات المعالم التاريخية -->
+            <div id="monuments-grid" class="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+                <!-- يتم توليد بطاقات المعالم عبر JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. تذييل الصفحة (Footer) ومسرد المصطلحات ==================== -->
+    <footer class="bg-cedar-950 text-cedar-100 border-t-2 border-brass-500/40 pt-14 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-12 border-b border-brass-500/20">
+                <!-- تعريف الموقع -->
+                <div class="lg:col-span-4 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-brass-500/20 border border-brass-400/50 flex items-center justify-center text-brass-400">
+                            <svg class="w-6 h-6" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <rect x="16" y="16" width="32" height="32" />
+                                <rect x="16" y="16" width="32" height="32" transform="rotate(45 32 32)" />
+                            </svg>
+                        </div>
+                        <span class="text-2xl font-bold text-brass-400 font-amiri">NAQSH – نقوش مغربية</span>
+                    </div>
+                    <p class="text-sm text-cedar-200/85 leading-relaxed">
+                        منصة ثقافية وتراثية تُعرّف بجماليات فن النقش على الخشب في العمارة والحرف التقليدية المغربية، وتوثّق أنماطه الهندسية والنباتية والكتابية ومعالمه التاريخية.
+                    </p>
+                </div>
+
+                <!-- مسرد المصطلحات الفنية الثنائي اللغة (Glossaire) -->
+                <div class="lg:col-span-8">
+                    <h3 class="text-xl font-bold text-brass-400 font-amiri mb-4">
+                        مسرد المصطلحات الفنية – Glossaire technique
+                    </h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 text-xs sm:text-sm">
+                        <div class="p-3 rounded-xl bg-cedar-900/90 border border-brass-500/20">
+                            <span class="font-bold text-white block">النقش على الخشب</span>
+                            <span class="text-brass-400">Sculpture sur bois</span>
+                        </div>
+                        <div class="p-3 rounded-xl bg-cedar-900/90 border border-brass-500/20">
+                            <span class="font-bold text-white block">خشب الأرز الأطلسي</span>
+                            <span class="text-brass-400">Bois de cèdre de l'Atlas</span>
+                        </div>
+                        <div class="p-3 rounded-xl bg-cedar-900/90 border border-brass-500/20">
+                            <span class="font-bold text-white block">الزخارف الهندسية</span>
+                            <span class="text-brass-400">Motifs géométriques</span>
+                        </div>
+                        <div class="p-3 rounded-xl bg-cedar-900/90 border border-brass-500/20">
+                            <span class="font-bold text-white block">الزخارف النباتية (التوريق)</span>
+                            <span class="text-brass-400">Motifs végétaux / Arabesque</span>
+                        </div>
+                        <div class="p-3 rounded-xl bg-cedar-900/90 border border-brass-500/20">
+                            <span class="font-bold text-white block">الزخارف الكتابية</span>
+                            <span class="text-brass-400">Motifs épigraphiques</span>
+                        </div>
+                        <div class="p-3 rounded-xl bg-cedar-900/90 border border-brass-500/20">
+                            <span class="font-bold text-white block">التطعيم الخشبي</span>
+                            <span class="text-brass-400">Marqueterie</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-cedar-200/75">
+                <p>© 2026 NAQSH – نقوش مغربية. جميع الحقوق محفوظة.</p>
+                <div class="flex items-center gap-5">
+                    <a href="#accueil" class="hover:text-brass-400 transition">Accueil</a>
+                    <a href="#histoire" class="hover:text-brass-400 transition">Histoire</a>
+                    <a href="#motifs" class="hover:text-brass-400 transition">Motifs</a>
+                    <a href="#patrimoine" class="hover:text-brass-400 transition">Patrimoine</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== نافذة التفاصيل المنبثقة (Modal) ==================== -->
+    <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-cedar-950/80 backdrop-blur-sm">
+        <div class="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl bg-cedar-50 border-2 border-brass-500/50 shadow-2xl p-6 sm:p-8">
+            <button onclick="closeModal()" aria-label="إغلاق النافذة" class="absolute top-5 left-5 w-10 h-10 rounded-full bg-cedar-200 hover:bg-cedar-800 hover:text-white text-cedar-900 flex items-center justify-center transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+            <div id="modal-content">
+                <!-- يُحقن المحتوى ديناميكياً -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== السكربت التفاعلي ==================== -->
+    <script>
+        // 1. بيانات الخط الزمني (قسم التاريخ)
+        const timelineData = [
+            {
+                id: 'pre-merinide',
+                title: 'الفترة السابقة للعصر المريني',
+                period: 'Période pré-mérinide',
+                summary: 'بدأ الخشب يُستخدم في عناصر معمارية وزخرفية مختلفة، مع تأثر الحرف المغربية بتقاليد فنية محلية ومتوسطية وأندلسية.',
+                elements: ['المنابر الخشبية في المساجد الجامعة', 'الأبواب العتيقة والعوارض السقفية', 'الألواح المطعمة بالعاج وخشب الأرز'],
+                characteristics: 'اعتماد التطعيم الدقيق والتكوينات الهندسية المتداخلة مع بدايات التوريق الأندلسي المغربي، كما يتجلى في التحف التاريخية المبكرة كمنبر الكتبية.',
+                badgeColor: 'bg-cedar-800'
+            },
+            {
+                id: 'merinide',
+                title: 'العصر المريني (القرنان 13–15)',
+                period: 'Époque mérinide (XIIIe–XVe siècles)',
+                summary: 'شهدت العمارة المرينية ازدهاراً كبيراً، وظهرت الزخارف الخشبية بشكل واضح في المدارس العتيقة، خاصة في الأسقف والأبواب والعناصر الداخلية.',
+                elements: ['واجهات وأفاريز المدارس العتيقة (البوعنانية والعطارين)', 'الأسقف الخشبية المقرنصة والمزخرفة', 'المشربيات والشرفات الداخلية المطلة على الصحن'],
+                characteristics: 'بلغ الحفر على خشب الأرز ذروة الدقة، حيث تلتقي الزخارف الهندسية النجمية مع التوريق النباتي والأشرطة الكتابية في تناغم تام مع الجص والزليج.',
+                badgeColor: 'bg-fez-800'
+            },
+            {
+                id: 'saadien',
+                title: 'العصر السعدي (القرنان 16–17)',
+                period: 'Époque saadienne (XVIe–XVIIe siècles)',
+                summary: 'تطورت الزخرفة في القصور والمنشآت المعمارية، وأصبحت التفاصيل الخشبية جزءاً من التكوين الزخرفي الغني للفضاءات الداخلية.',
+                elements: ['الأسقف الهرمية والقباب الخشبية المزوقة', 'أبواب القصور والأضرحة التاريخية', 'الأفاريز الخشبية ذات المقرنصات المتدلية'],
+                characteristics: 'غنى التفاصيل النباتية المتشابكة، وتوظيف الحفر العميق والتذهيب والتزويق لإبراز فخامة الفضاءات المعمارية كما في قبور السعديين.',
+                badgeColor: 'bg-emeraldMoroccan-800'
+            },
+            {
+                id: 'alaouite',
+                title: 'العصر العلوي',
+                period: 'Époque alaouite',
+                summary: 'استمر استعمال الخشب المنقوش في القصور والمنازل التقليدية والمباني الدينية، مع استمرار تقنيات الصناعة التقليدية وتوارثها بين الحرفيين.',
+                elements: ['أبواب ونوافذ القصور والرياضات التقليدية', 'الأسقف الخشبية الملونة والمزخرفة (الزواقة)', 'المظلات الخشبية فوق أبواب الدور والفنادق التاريخية'],
+                characteristics: 'الحفاظ على القواعد الهندسية الكلاسيكية مع تنويع التلوين النباتي والزخارف السقفية في قصور ومنازل المدن العتيقة كفاس ومراكش ومكناس.',
+                badgeColor: 'bg-cedar-700'
+            },
+            {
+                id: 'moderne',
+                title: 'العصر الحديث',
+                period: 'Époque moderne et contemporaine',
+                summary: 'أصبح النقش على الخشب حاضراً في الديكور الداخلي والأثاث والأبواب الفنية، إلى جانب استمرار إنتاج القطع التقليدية والحفاظ على التقنيات الحرفية.',
+                elements: ['الأبواب الفنية واللوحات الجدارية المنقوشة', 'الأثاث المغربي التقليدي والمعاصر', 'ترميم وصيانة المعالم التاريخية'],
+                characteristics: 'مزج الأصالة الحرفية بالاستخدامات المعمارية الحديثة، مع استمرار «المعلمين» في نقل أسرار الحفر اليدوي لخشب الأرز إلى الأجيال الجديدة.',
+                badgeColor: 'bg-brass-600'
+            }
+        ];
+
+        let activeTimelineIndex = 1; // البدء بالعصر المريني أو الأول حسب تفاعل الزائر (سنبدأ بالأول كما في التسلسل)
+        activeTimelineIndex = 0;
+
+        function renderTimeline() {
+            const tabsContainer = document.getElementById('timeline-tabs');
+            const detailCard = document.getElementById('timeline-detail-card');
+
+            tabsContainer.innerHTML = timelineData.map((item, idx) => {
+                const isActive = idx === activeTimelineIndex;
+                return `
+                    <button onclick="selectTimeline(${idx})" class="text-right p-4 rounded-2xl border-2 transition-all duration-200 flex flex-col justify-between ${
+                        isActive 
+                        ? 'bg-cedar-900 border-brass-500 text-white shadow-lg scale-[1.02]' 
+                        : 'bg-white border-cedar-200 text-cedar-800 hover:border-brass-400 hover:bg-cedar-100/50'
+                    }">
+                        <span class="text-xs font-bold ${isActive ? 'text-brass-400' : 'text-brass-600'}">محطة 0${idx + 1}</span>
+                        <span class="font-bold text-base sm:text-lg font-amiri mt-1 leading-snug">${item.title}</span>
+                        <span class="text-[11px] mt-2 ${isActive ? 'text-cedar-200' : 'text-cedar-500'}">${item.period}</span>
+                    </button>
+                `;
+            }).join('');
+
+            const current = timelineData[activeTimelineIndex];
+            detailCard.innerHTML = `
+                <div class="grid grid-cols-1 lg:grid-cols-12">
+                    <div class="lg:col-span-5 ${current.badgeColor} text-white p-7 sm:p-9 flex flex-col justify-between relative overflow-hidden">
+                        <div>
+                            <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-brass-200 text-xs font-semibold mb-3">
+                                ${current.period}
+                            </span>
+                            <h3 class="text-2xl sm:text-3xl font-bold font-amiri leading-snug">
+                                ${current.title}
+                            </h3>
+                            <p class="mt-4 text-cedar-50/95 text-base leading-relaxed">
+                                ${current.summary}
+                            </p>
+                        </div>
+                        <div class="mt-8 pt-4 border-t border-white/20 flex items-center justify-between text-xs text-brass-200">
+                            <span>المرحلة ${activeTimelineIndex + 1} من ${timelineData.length}</span>
+                            <div class="flex gap-2">
+                                <button onclick="selectTimeline(${(activeTimelineIndex - 1 + timelineData.length) % timelineData.length})" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 transition">السابق</button>
+                                <button onclick="selectTimeline(${(activeTimelineIndex + 1) % timelineData.length})" class="px-3 py-1.5 rounded-lg bg-brass-500 text-cedar-950 font-bold hover:bg-brass-400 transition">التالي</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-7 p-7 sm:p-9 space-y-6 bg-white">
+                        <div>
+                            <h4 class="text-lg font-bold text-cedar-900 font-amiri flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-brass-500"></span>
+                                أبرز العناصر المعمارية في هذه المرحلة:
+                            </h4>
+                            <ul class="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                ${current.elements.map(el => `
+                                    <li class="p-3.5 rounded-xl bg-cedar-50 border border-cedar-200 text-sm text-cedar-800 font-medium">
+                                        ${el}
+                                    </li>
+                                `).join('')}
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-bold text-cedar-900 font-amiri flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-fez-700"></span>
+                                الخصائص الزخرفية والحرفية:
+                            </h4>
+                            <p class="mt-2 text-cedar-700 text-sm sm:text-base leading-relaxed bg-cedar-50/60 p-4 rounded-xl border border-cedar-100">
+                                ${current.characteristics}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function selectTimeline(index) {
+            activeTimelineIndex = index;
+            renderTimeline();
+        }
+
+        // 2. بيانات النوافذ المنبثقة لأنواع الزخارف والتقنيات
+        const motifDetails = {
+            geometrique: {
+                badge: 'Motifs géométriques',
+                title: 'الزخارف الهندسية في النقش المغربي',
+                intro: 'تعتمد الزخارف الهندسية على الأشكال المنتظمة مثل النجوم والمضلعات والخطوط المتقاطعة، حيث تتداخل هذه العناصر لتكوين أنماط متناسقة ومتكررة تعبر عن الانسجام والنظام البصري.',
+                sections: [
+                    {
+                        heading: 'البنية الهندسية والتكرار (التسطير)',
+                        text: 'يرسم الصانع التقليدي («المعلم») الشبكة الهندسية بالبركار والمسطرة انطلاقاً من الدائرة والنجمة الثمانية أو السداسية عشرة، لتتولد منها أشكال متشابكة بلا بداية ولا نهاية.'
+                    },
+                    {
+                        heading: 'مواضع الاستخدام المعماري',
+                        text: 'تُستخدم هذه الزخارف بكثرة في مصاريع الأبواب الكبرى، والأسقف الخشبية (البرشلة)، واللوحات الجدارية، وحواشي المنابر.'
+                    }
+                ],
+                tags: ['النجوم متعددة الأضلاع', 'الأشكال المتداخلة', 'المربعات والمعينات', 'الخطوط المتكررة']
+            },
+            vegetal: {
+                badge: 'Motifs végétaux – Arabesque',
+                title: 'الزخارف النباتية (التوريق المغربي)',
+                intro: 'تستلهم الزخارف النباتية عالم الطبيعة من أغصان ملتفة وأوراق نخيل وزهور منمقة، فتمنح السطح الخشبي ليونة وحركة تخفف من صرامة الخطوط الهندسية.',
+                sections: [
+                    {
+                        heading: 'التوازن والانسيابية',
+                        text: 'تتفرع السيقان النباتية في حركة لولبية متناظرة تغطي الحشوات الداخلية للنجوم الهندسية أو تمتد على طول الأفاريز الخشبية.'
+                    },
+                    {
+                        heading: 'التكامل مع الزواقة والحفر البارز',
+                        text: 'غالباً ما تُحفر الزخارف النباتية بأسلوب الحفر البارز لإظهار تدرج مستويات الأوراق، وقد تُزيّن بألوان طبيعية دافئة.'
+                    }
+                ],
+                tags: ['التوريق النباتي المتشابك', 'الأغصان الملتفة', 'الأوراق والزهور المزخرفة']
+            },
+            epigraphique: {
+                badge: 'Motifs épigraphiques – Calligraphie',
+                title: 'الزخارف الكتابية والخط العربي على الخشب',
+                intro: 'يمثل الخط العربي عنصراً رئيسياً في تكوين اللوحة الخشبية المغربية، حيث تتحول الكلمات والعبارات إلى إيقاع معماري يعلو الأبواب ويحيط بالصحون والأسقف.',
+                sections: [
+                    {
+                        heading: 'أنماط الخطوط المستعملة',
+                        text: 'يُستخدم الخط الكوفي المورق ذو النهايات النباتية المزهرة، إلى جانب الخط المغربي المبسوط والثلث المغربي في الأشرطة الأفقية.'
+                    },
+                    {
+                        heading: 'التناغم مع الخلفية الزخرفية',
+                        text: 'تبرز الحروف المحفورة فوق أرضية من التوريق النباتي الدقيق، مما يمنح الشريط الكتابي وضوحاً وعمقاً بصرياً فريداً.'
+                    }
+                ],
+                tags: ['الأشرطة الكتابية على الأفاريز', 'الخط الكوفي المورق', 'الخط المغربي']
+            },
+            techniques: {
+                badge: 'Techniques de sculpture sur bois',
+                title: 'تقنيات الحفر والعمل الخشبي المغربي',
+                intro: 'يمر إنجاز القطعة الخشبية المنقوشة بمراحل دقيقة تبدأ باختيار خشب الأرز الأطلسي المتين وتجفيفه، ثم تخطيط الرسم ونقشه بأزاميل خاصة.',
+                sections: [
+                    {
+                        heading: '1. الحفر البارز والحفر الغائر',
+                        text: 'في الحفر البارز تُزال الخلفية لتبقى الزخرفة نافرة، بينما في الحفر الغائر تُنحت الخطوط والأشكال داخل سطح الخشب.'
+                    },
+                    {
+                        heading: '2. التخريم والتجميع بدون مسامير',
+                        text: 'يُستعمل التخريم في المشربيات والنوافذ، كما تُجمّع القطع الهندسية الصغيرة بتقنية التعشيق الخشبي الدقيق لمقاومة تغيرات الرطوبة والحرارة.'
+                    }
+                ],
+                tags: ['خشب الأرز', 'الحفر البارز', 'التخريم', 'التطعيم', 'الزواقة']
+            }
+        };
+
+        function openMotifModal(key) {
+            const data = motifDetails[key];
+            if (!data) return;
+
+            const modal = document.getElementById('detail-modal');
+            const content = document.getElementById('modal-content');
+
+            content.innerHTML = `
+                <div class="space-y-5">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-cedar-900 text-brass-400 text-xs font-bold">
+                        ${data.badge}
+                    </span>
+                    <h3 class="text-2xl sm:text-3xl font-bold text-cedar-900 font-amiri leading-snug">
+                        ${data.title}
+                    </h3>
+                    <p class="text-cedar-800 text-base leading-relaxed">
+                        ${data.intro}
+                    </p>
+                    <div class="space-y-4 pt-2">
+                        ${data.sections.map(sec => `
+                            <div class="p-4 rounded-2xl bg-white border border-cedar-200">
+                                <h4 class="font-bold text-cedar-900 font-amiri text-lg mb-1">${sec.heading}</h4>
+                                <p class="text-sm sm:text-base text-cedar-700 leading-relaxed">${sec.text}</p>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="pt-2">
+                        <span class="text-xs font-bold text-cedar-600 block mb-2">عناصر ومصطلحات مرتبطة:</span>
+                        <div class="flex flex-wrap gap-2">
+                            ${data.tags.map(t => `<span class="px-3 py-1 rounded-lg bg-cedar-200/80 text-cedar-900 text-xs font-semibold">${t}</span>`).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('detail-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // إغلاق النافذة عند النقر خارج الصندوق أو الضغط على Escape
+        document.getElementById('detail-modal').addEventListener('click', function(e) {
+            if (e.target === this) closeModal();
+        });
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeModal();
+        });
+
+        // 3. بيانات المعالم التاريخية والتراث (Patrimoine et monuments)
+        const monumentsData = [
+            {
+                name: 'المدرسة البوعنانية',
+                frenchName: 'Madrasa Bou Inania',
+                city: 'فاس',
+                era: 'العصر المريني',
+                element: 'الأبواب والأسقف والشرفات الخشبية',
+                description: 'تُعد من أروع نماذج العمارة المرينية في فاس، حيث تكسو ألواح خشب الأرز المنقوشة جدرانها العلوية وأفاريزها بتناغم بديع مع الجص والزليج.',
+                details: 'تتميز المدرسة البوعنانية بأبوابها المصفحة بالنحاس والمنقوشة بالزخارف الهندسية، وبمشربياتها الخشبية المطلة على الصحن، فضلاً عن الأفاريز المحفورة بالأشرطة الكتابية والتوريق النباتي.',
+                image: 'naqsh-assets/bouinania.png',
+                imageAlt: 'صحن المدرسة البوعنانية بفاس',
+                imageReason: 'تُظهر الصورة المدرسة المرينية التي تزينها الأخشاب المنقوشة.'
+            },
+            {
+                name: 'فندق النجارين',
+                frenchName: 'Fondouk el-Nejjarine',
+                city: 'فاس',
+                era: 'العصر العلوي',
+                element: 'المظلة الخشبية والواجهة والأبواب',
+                description: 'معلم تاريخي يقع في قلب ساحة النجارين بفاس، ويشتهر بواجهته الخشبية البديعة التي تعلو مدخله وبمتحفه المخصص لفنون الخشب.',
+                details: 'تزدان واجهة فندق النجارين بمظلة خشبية ضخمة من خشب الأرز المحفور بدقة متناهية تجمع بين المقرنصات والزخارف الهندسية والنباتية.',
+                image: 'naqsh-assets/nejjarine.jpg',
+                imageAlt: 'الفناء الداخلي لفندق النجارين بفاس وشرفاته الخشبية',
+                imageReason: 'تُبرز الصورة عمارة فندق النجارين الخشبية في سياقها المعماري.'
+            },
+            {
+                name: 'منبر الكتبية',
+                frenchName: 'Minbar de la Koutoubia',
+                city: 'مراكش',
+                era: 'الفترة السابقة للعصر المريني',
+                element: 'منبر خشبي مطعّم ومنقوش',
+                description: 'تحفة فنية تاريخية نادرة تجمع بين دقة الحفر على خشب الأرز والصندل وتقنيات التطعيم بالعاج والزخارف الهندسية الدقيقة.',
+                details: 'يضم المنبر أكثر من ألف قطعة خشبية مجمعة بدقة فائقة، تتوزع عليها الأشكال الهندسية النجمية والتوريق النباتي والأشرطة الكتابية الكوفية.',
+                image: 'naqsh-assets/minbar.jpg',
+                imageAlt: 'منبر الكتبية الخشبي المحفور والمطعّم',
+                imageReason: 'يعرض المنبر نفسه وهو شاهد بارز على دقة التطعيم والحفر.'
+            },
+            {
+                name: 'قبور السعديين',
+                frenchName: 'Tombeaux Saadiens',
+                city: 'مراكش',
+                era: 'العصر السعدي',
+                element: 'القباب والأسقف الخشبية المقرنصة',
+                description: 'تحتضن قاعاتها أسقفاً من خشب الأرز المنقوش والمذهب، تعكس ذروة الإبداع الزخرفي السعدي في المعمار الداخلي.',
+                details: 'تغطي الأسقف تشكيلات هندسية معقدة تتوسطها مقرنصات خشبية محفورة ومزينة بالتوريق النباتي الدقيق.',
+                image: 'naqsh-assets/saadian-tombs.jpg',
+                imageAlt: 'قاعة مزخرفة داخل قبور السعديين بمراكش',
+                imageReason: 'توضح الصورة ثراء الزخرفة الداخلية في المعلم السعدي.'
+            },
+            {
+                name: 'قصر الباهية',
+                frenchName: 'Palais de la Bahia',
+                city: 'مراكش',
+                era: 'العصر العلوي',
+                element: 'الأسقف المزوقة والأبواب والنوافذ',
+                description: 'يجسد قصر الباهية براعة المعلمين الحرفيين في نقش وتلوين أسقف خشب الأرز («الزواقة») وتصميم الأبواب الضخمة ذات المصاريع المنقوشة.',
+                details: 'تتنوع في قاعات القصر وأجنحته الأسقف الخشبية الهندسية والنباتية الملونة، إلى جانب النوافذ ذات الشبك الخشبي المحفور.',
+                image: 'naqsh-assets/bahia.jpg',
+                imageAlt: 'سقف خشبي ملون ومزخرف في قصر الباهية',
+                imageReason: 'تُظهر اللقطة الواسعة السقف الخشبي الملون الذي يشتهر به القصر.'
+            },
+            {
+                name: 'المدرسة العطارين',
+                frenchName: 'Madrasa Al-Attarine',
+                city: 'فاس',
+                era: 'العصر المريني',
+                element: 'الأسقف والأفاريز والأبواب الخشبية',
+                description: 'نموذج راقٍ للدقة الزخرفية المرينية حيث تتدرج النقوش من الزليج في الأسفل إلى الجص ثم خشب الأرز المنقوش في الأعلى.',
+                details: 'تزخر المدرسة بأفاريز خشبية محفورة بالخط العربي والزخارف النباتية والهندسية التي تتوج جدران الصحن وقاعة الصلاة.',
+                image: 'naqsh-assets/attarine.jpg',
+                imageAlt: 'صحن المدرسة العطارين بفاس',
+                imageReason: 'تُظهر الصورة المدرسة المرينية التي تحتضن أفاريز وأبواباً خشبية مزخرفة.'
+            }
+        ];
+
+        function renderMonuments(cityFilter = 'all') {
+            const grid = document.getElementById('monuments-grid');
+            const filtered = cityFilter === 'all' 
+                ? monumentsData 
+                : monumentsData.filter(m => m.city === cityFilter);
+
+            grid.innerHTML = filtered.map((m, idx) => `
+                <article class="wood-card rounded-3xl bg-white border border-cedar-200 overflow-hidden shadow-md flex flex-col justify-between">
+                    <div>
+                        <figure>
+                            <img src="${m.image}" alt="${m.imageAlt}" class="w-full h-52 object-cover" loading="lazy" decoding="async">
+                            <figcaption class="px-5 py-3 bg-cedar-50 text-xs text-cedar-700 leading-relaxed">
+                                ${m.imageReason}
+                            </figcaption>
+                        </figure>
+                        <div class="p-6 bg-gradient-to-l from-cedar-900 to-cedar-800 text-white relative">
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="px-3 py-1 rounded-full bg-brass-500/20 border border-brass-400/40 text-brass-400 text-xs font-bold">
+                                    ${m.city}
+                                </span>
+                                <span class="text-xs text-cedar-200">${m.era}</span>
+                            </div>
+                            <h3 class="text-2xl font-bold font-amiri text-white">${m.name}</h3>
+                            <p class="text-xs text-brass-200/85 mt-0.5">${m.frenchName}</p>
+                        </div>
+
+                        <div class="p-6 space-y-3">
+                            <div class="inline-block px-3 py-1 rounded-lg bg-cedar-100 text-cedar-800 text-xs font-bold">
+                                العنصر البارز: ${m.element}
+                            </div>
+                            <p class="text-sm sm:text-base text-cedar-700 leading-relaxed">
+                                ${m.description}
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="px-6 pb-6 pt-2">
+                        <button onclick="openMonumentModal('${m.name}')" class="w-full py-2.5 px-4 rounded-xl border border-cedar-300 hover:bg-cedar-900 hover:text-brass-400 hover:border-cedar-900 text-cedar-900 font-bold text-sm transition flex items-center justify-center gap-2">
+                            <span>تفاصيل الزخرفة الخشبية</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function openMonumentModal(name) {
+            const m = monumentsData.find(item => item.name === name);
+            if (!m) return;
+
+            const modal = document.getElementById('detail-modal');
+            const content = document.getElementById('modal-content');
+
+            content.innerHTML = `
+                <div class="space-y-4">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="px-3.5 py-1 rounded-full bg-emeraldMoroccan-800 text-white text-xs font-bold">${m.city}</span>
+                        <span class="px-3.5 py-1 rounded-full bg-cedar-200 text-cedar-900 text-xs font-bold">${m.era}</span>
+                    </div>
+                    <figure class="overflow-hidden rounded-2xl border border-cedar-200">
+                        <img src="${m.image}" alt="${m.imageAlt}" class="w-full max-h-72 object-cover" loading="lazy" decoding="async">
+                        <figcaption class="px-4 py-3 bg-white text-xs text-cedar-700">${m.imageReason}</figcaption>
+                    </figure>
+                    <h3 class="text-2xl sm:text-3xl font-bold text-cedar-900 font-amiri">
+                        ${m.name} <span class="text-lg font-sans text-brass-600 font-normal">(${m.frenchName})</span>
+                    </h3>
+                    <div class="p-4 rounded-2xl bg-white border border-cedar-200 space-y-2">
+                        <span class="text-xs font-bold text-brass-600 block">العناصر الخشبية البارزة:</span>
+                        <p class="font-bold text-cedar-900">${m.element}</p>
+                    </div>
+                    <p class="text-cedar-800 text-base leading-relaxed">
+                        ${m.description}
+                    </p>
+                    <p class="text-cedar-700 text-sm sm:text-base leading-relaxed bg-cedar-100/80 p-4 rounded-2xl border border-cedar-200">
+                        ${m.details}
+                    </p>
+                </div>
+            `;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        // تفعيل أزرار تصفية المعالم
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('bg-cedar-900', 'text-brass-400', 'font-bold', 'shadow');
+                    b.classList.add('bg-white', 'text-cedar-800', 'border', 'border-cedar-200', 'font-semibold');
+                });
+                this.classList.remove('bg-white', 'text-cedar-800', 'border', 'border-cedar-200', 'font-semibold');
+                this.classList.add('bg-cedar-900', 'text-brass-400', 'font-bold', 'shadow');
+                
+                renderMonuments(this.dataset.city);
+            });
+        });
+
+        // قائمة الجوال
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // تهيئة العرض عند تحميل الصفحة
+        window.addEventListener('DOMContentLoaded', () => {
+            renderTimeline();
+            renderMonuments('all');
+        });
+    </script>
+</body>
+</html>
